@@ -1,15 +1,14 @@
 const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
+const produtoRoutes = require("./routes/produtoRoutes");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.json({
-    mensagem: "API do StockFlow está rodando!",
-  });
+  res.json({ mensagem: "API do StockFlow está rodando!" });
 });
 
 app.get("/teste-db", async (req, res) => {
@@ -26,14 +25,7 @@ app.get("/teste-db", async (req, res) => {
   }
 });
 
-app.post("/produtos", (req, res) => {
-  console.log("Recebi: ", req.body);
-
-  res.status(201).json({
-    mensagem: "Recebido!",
-    dados: req.body,
-  });
-});
+app.use("/produtos", produtoRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {

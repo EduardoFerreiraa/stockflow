@@ -20,6 +20,6 @@ export default defineConfig([
   },
 
   {
-    ignores: ["dist", "backend"], // <-- Adicione "backend" aqui
+    ignores: ["dist", "backend"],
   },
 ]);
