@@ -9,6 +9,7 @@ import FormularioProduto from "./components/FormularioProduto";
 
 function App() {
   const [produtos, setProdutos] = useState([]);
+  const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
   useEffect(() => {
     async function carregarProdutos() {
@@ -31,6 +32,7 @@ function App() {
         <Header
           titulo="Produtos"
           descricao="Gerencie o catálogo e acompanhe os níveis de estoque."
+          aoClicarNovo={() => setMostrarFormulario(true)}
         />
         <main className="flex-1 overflow-y-auto min-h-0">
           <Produtos />
@@ -38,10 +40,13 @@ function App() {
 
           <div className="flex items-stretch">
             <TabelaProdutos produtos={produtos} />
-            <FormularioProduto
-              titulo="Cadastrar produto"
-              descricao="Preencha os dados para adicionar ao estoque."
-            />
+            {mostrarFormulario && (
+              <FormularioProduto
+                titulo="Cadastrar produto"
+                descricao="Preencha os dados para adicionar ao estoque."
+                aoFechar={() => setMostrarFormulario(false)}
+              />
+            )}
           </div>
         </main>
       </div>

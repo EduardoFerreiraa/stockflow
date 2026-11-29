@@ -63,7 +63,7 @@ const formInicial = {
   precoDaVenda: "",
 };
 
-function FormularioProduto({ titulo, descricao }) {
+function FormularioProduto({ titulo, descricao, aoFechar }) {
   const styleLabel = "text-[#334155] text-[16px]";
   const styleInput =
     "w-full p-2.5 my-1 outline-none border border-[#CBD5E1] rounded-xl text-[#0F172A] transition-all duration-200 focus:border-[#2F5BE8]";
@@ -145,6 +145,7 @@ function FormularioProduto({ titulo, descricao }) {
     setErros({});
     setErroServidor("");
     setSucesso("");
+    aoFechar();
   }
 
   return (
@@ -154,9 +155,33 @@ function FormularioProduto({ titulo, descricao }) {
         noValidate
         className="flex flex-col py-5 px-7 bg-white border border-[#E5EAF1] rounded-2xl gap-3"
       >
-        <div>
-          <h3 className="text-[#0F172A] text-[19px] font-black">{titulo}</h3>
-          <p className="text-[#64748B] text-[15px]">{descricao}</p>
+        <div className="flex justify-between items-start">
+          <div>
+            <h3 className="text-[#0F172A] text-[19px] font-black">{titulo}</h3>
+            <p className="text-[#64748B] text-[15px]">{descricao}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={aoFechar}
+            arial-label="Fechar formulário"
+            className="cursor-pointer p-1 text-[#64748B] hover:text-[#0F172A]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M6 6l12 12" />
+              <path d="M18 6L6 18" />
+            </svg>
+          </button>
         </div>
 
         <div className="flex flex-col items-start gap-5">

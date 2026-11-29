@@ -1,4 +1,4 @@
-function Header({ titulo, descricao }) {
+function Header({ titulo, descricao, aoClicarNovo }) {
   return (
     <header className="w-full m-auto flex justify-between items-center py-6 px-10 shrink-0">
       <div>
@@ -12,7 +12,10 @@ function Header({ titulo, descricao }) {
           type="search"
           placeholder="Buscar por nome ou SKU..."
         />
-        <button className="cursor-pointer text-white font-semibold bg-blue-600 py-2 px-5 rounded-lg transition-all duration-300 hover:bg-blue-800 hover:-translate-y-1">
+        <button
+          onClick={aoClicarNovo}
+          className="cursor-pointer text-white font-semibold bg-blue-600 py-2 px-5 rounded-lg transition-all duration-300 hover:bg-blue-800 hover:-translate-y-1"
+        >
           + Novo produto
         </button>
       </div>
