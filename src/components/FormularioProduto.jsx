@@ -131,7 +131,7 @@ function FormularioProduto({ titulo, descricao }) {
       setErros({});
       setSucesso("Produto cadastrado com sucesso!");
       console.log("Status: ", resposta.status, dados);
-    } catch (erro) {
+    } catch {
       setErroServidor(
         "Não foi possível conectar ao servidor. Tente novamente ",
       );

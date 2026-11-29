@@ -35,4 +35,15 @@ const criarProduto = async (dados) => {
   return resultado.rows[0];
 };
 
-module.exports = { criarProduto };
+const listarProdutos = async (usuario_id) => {
+  const query = `
+    SELECT * FROM produtos
+    WHERE usuario_id = $1
+    ORDER BY criado_em DESC
+  `;
+
+  const resultado = await pool.query(query, [usuario_id]);
+  return resultado.rows;
+};
+
+module.exports = { criarProduto, listarProdutos };

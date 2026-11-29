@@ -47,4 +47,15 @@ const criar = async (req, res) => {
   }
 };
 
-module.exports = { criar };
+const listar = async (req, res) => {
+  try {
+    const produtos = await produtoModel.listarProdutos(1);
+    return res.json(produtos);
+  } catch (erro) {
+    return res.status(500).json({
+      erro: "Erro ao listar produto.",
+    });
+  }
+};
+
+module.exports = { criar, listar };
