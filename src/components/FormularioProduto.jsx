@@ -52,6 +52,17 @@ function validar(valores) {
   return erros;
 }
 
+const formInicial = {
+  nome: "",
+  sku: "",
+  categoria: "",
+  fornecedor: "",
+  quantidadeInicial: "",
+  estoqueMinimo: "",
+  precoDoCusto: "",
+  precoDaVenda: "",
+};
+
 function FormularioProduto({ titulo, descricao }) {
   const styleLabel = "text-[#334155] text-[16px]";
   const styleInput =
@@ -59,18 +70,13 @@ function FormularioProduto({ titulo, descricao }) {
 
   const styleErros = "text-sm text-red-700";
 
-  const [form, setForm] = useState({
-    nome: "",
-    sku: "",
-    categoria: "",
-    fornecedor: "",
-    quantidadeInicial: "",
-    estoqueMinimo: "",
-    precoDoCusto: "",
-    precoDaVenda: "",
-  });
+  const [form, setForm] = useState(formInicial);
 
   const [erros, setErros] = useState({});
+  const [erroServidor, setErroServidor] = useState("");
+  const [sucesso, setSucesso] = useState("");
+
+  const [enviando, setEnviando] = useState(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -88,15 +94,57 @@ function FormularioProduto({ titulo, descricao }) {
     }
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setErroServidor("");
+    setSucesso("");
 
     const novosErros = validar(form);
     setErros(novosErros);
 
     if (Object.keys(novosErros).length > 0) return;
+    setEnviando(true);
 
-    console.log("Enviando: ", form);
+    try {
+      const resposta = await fetch("http://localhost:3000/produtos", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        if (resposta.status === 409) {
+          setErros({
+            sku: dados.erro,
+          });
+        } else {
+          setErroServidor(dados.erro);
+        }
+        return;
+      }
+
+      setForm(formInicial);
+      setErros({});
+      setSucesso("Produto cadastrado com sucesso!");
+      console.log("Status: ", resposta.status, dados);
+    } catch {
+      setErroServidor(
+        "Não foi possível conectar ao servidor. Tente novamente ",
+      );
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  function handleCancelar() {
+    setForm(formInicial);
+    setErros({});
+    setErroServidor("");
+    setSucesso("");
   }
 
   return (
@@ -155,16 +203,15 @@ function FormularioProduto({ titulo, descricao }) {
                 value={form.categoria}
                 onChange={handleChange}
                 id="categoria"
-                defaultValue=""
               >
                 <option value="" disabled>
                   Selecione
                 </option>
-                <option value="perifericos">Periféricos</option>
-                <option value="monitores">Monitores</option>
-                <option value="cabos">Cabos</option>
-                <option value="audio">Áudio</option>
-                <option value="acessorios">Acessórios</option>
+                <option value="Periféricos">Periféricos</option>
+                <option value="Monitores">Monitores</option>
+                <option value="Cabos">Cabos</option>
+                <option value="Áudio">Áudio</option>
+                <option value="Acessórios">Acessórios</option>
               </select>
               {erros.categoria && (
                 <p className={styleErros}>{erros.categoria}</p>
@@ -180,14 +227,13 @@ function FormularioProduto({ titulo, descricao }) {
               value={form.fornecedor}
               onChange={handleChange}
               id="fornecedor"
-              defaultValue=""
             >
               <option value="" disabled>
                 Selecione um fornecedor
               </option>
-              <option value="1">Distribuidora Alfa</option>
-              <option value="2">Tech Importados</option>
-              <option value="3">Atacado Central</option>
+              <option value="Distribuidora Alfa">Distribuidora Alfa</option>
+              <option value="Tech Importados">Tech Importados</option>
+              <option value="Atacado Central">Atacado Central</option>
             </select>
             {erros.fornecedor && (
               <p className={styleErros}>{erros.fornecedor}</p>
@@ -271,15 +317,22 @@ function FormularioProduto({ titulo, descricao }) {
             </div>
           </div>
 
+          {erroServidor && <p className={styleErros}>{erroServidor}</p>}
+          {sucesso && <p className="text-sm text-green-700">{sucesso}</p>}
           <div className="w-full justify-between flex items-center gap-4">
-            <button className="cursor-pointer w-full border border-[#CBD5E1] p-3 rounded-xl bg-white font-black transition-all duration-200 hover:bg-[#F1F5F9] hover:border-[#94A3B8]">
+            <button
+              type="button"
+              onClick={handleCancelar}
+              className="cursor-pointer w-full border border-[#CBD5E1] p-3 rounded-xl bg-white font-black transition-all duration-200 hover:bg-[#F1F5F9] hover:border-[#94A3B8]"
+            >
               Cancelar
             </button>
             <button
               type="submit"
+              disabled={enviando}
               className="cursor-pointer w-full border border-[#2F5BE8] p-3 rounded-xl bg-[#2F5BE8] text-white font-black hover:bg-[#2B54D5]"
             >
-              Salvar produto
+              {enviando ? "Salvando..." : "Salvar produto"}
             </button>
           </div>
         </div>
