@@ -1,12 +1,17 @@
 import CardsDashboard from "./CardsDashboard";
 
-function Produtos() {
+function Produtos({ total, valorEmEstoque, estoqueBaixo, esgotados }) {
+  const valorFormatado = Number(valorEmEstoque).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+
   return (
     <div className="w-full m-auto px-10">
       <div className="grid grid-cols-4 gap-5">
         <CardsDashboard
           titulo="Produtos cadastrados"
-          valor="0"
+          valor={total}
           logo={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -21,9 +26,9 @@ function Produtos() {
                 transform="translate(11 11)"
                 fill="none"
                 stroke="#2F5BE8"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
                 <path d="M21 8l-9-5-9 5 9 5 9-5z" />
                 <path d="M3 8v8l9 5 9-5V8" />
@@ -34,7 +39,7 @@ function Produtos() {
         />
         <CardsDashboard
           titulo="Valor em estoque"
-          valor={0}
+          valor={valorFormatado}
           logo={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -49,9 +54,9 @@ function Produtos() {
                 transform="translate(11 11)"
                 fill="none"
                 stroke="#166534"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
                 <path d="M12 2v20" />
                 <path d="M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
@@ -61,7 +66,7 @@ function Produtos() {
         />
         <CardsDashboard
           titulo="Estoque baixo"
-          valor="0"
+          valor={estoqueBaixo}
           logo={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -76,9 +81,9 @@ function Produtos() {
                 transform="translate(11 11)"
                 fill="none"
                 stroke="#92400E"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
                 <path d="M12 3l10 18H2z" />
                 <path d="M12 10v4" />
@@ -89,7 +94,7 @@ function Produtos() {
         />
         <CardsDashboard
           titulo="Esgotados"
-          valor="0"
+          valor={esgotados}
           logo={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -104,9 +109,9 @@ function Produtos() {
                 transform="translate(11 11)"
                 fill="none"
                 stroke="#991B1B"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
                 <circle cx="12" cy="12" r="9" />
                 <path d="M15 9l-6 6" />

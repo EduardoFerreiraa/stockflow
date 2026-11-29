@@ -25,6 +25,22 @@ function App() {
     carregarProdutos();
   }, []);
 
+  const totalProdutos = produtos.length;
+  const valorEmEstoque = produtos.reduce(
+    (total, produto) =>
+      total + Number(produto.preco_custo) * produto.quantidade,
+    0,
+  );
+  const estoqueBaixo = produtos.filter(
+    (produto) =>
+      produto.quantidade > 0 && produto.quantidade < produto.estoque_minimo,
+  ).length;
+  const esgotados = produtos.filter(
+    (produto) => produto.quantidade === 0,
+  ).length;
+
+  console.log({ totalProdutos, valorEmEstoque, estoqueBaixo, esgotados });
+
   return (
     <div className="flex h-screen bg-[#F4F6F9] overflow-hidden">
       <Sidebar nomePessoa="Eduardo" cargo="Gerente de estoque" />
@@ -35,7 +51,12 @@ function App() {
           aoClicarNovo={() => setMostrarFormulario(true)}
         />
         <main className="flex-1 overflow-y-auto min-h-0">
-          <Produtos />
+          <Produtos
+            total={totalProdutos}
+            valorEmEstoque={valorEmEstoque}
+            estoqueBaixo={estoqueBaixo}
+            esgotados={esgotados}
+          />
           <AlertaEstoque />
 
           <div className="flex items-stretch">
