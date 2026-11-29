@@ -1,4 +1,5 @@
 import "./App.css";
+import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import Produtos from "./components/Produtos";
@@ -7,6 +8,22 @@ import TabelaProdutos from "./components/TabelaProdutos";
 import FormularioProduto from "./components/FormularioProduto";
 
 function App() {
+  const [produtos, setProdutos] = useState([]);
+
+  useEffect(() => {
+    async function carregarProdutos() {
+      try {
+        const resposta = await fetch("http://localhost:3000/produtos");
+        const dados = await resposta.json();
+        setProdutos(dados);
+      } catch {
+        console.log();
+      }
+    }
+
+    carregarProdutos();
+  }, []);
+
   return (
     <div className="flex h-screen bg-[#F4F6F9] overflow-hidden">
       <Sidebar nomePessoa="Eduardo" cargo="Gerente de estoque" />
@@ -20,14 +37,7 @@ function App() {
           <AlertaEstoque />
 
           <div className="flex items-stretch">
-            <TabelaProdutos
-              produto="Teclado Mecânico K87"
-              sku="TEC-0087 - Perriféricos"
-              quantidadeInicial={148}
-              estoqueMinimo={35}
-              preco={157.59}
-              status="Em estoque"
-            />
+            <TabelaProdutos produtos={produtos} />
             <FormularioProduto
               titulo="Cadastrar produto"
               descricao="Preencha os dados para adicionar ao estoque."
