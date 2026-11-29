@@ -149,7 +149,7 @@ function FormularioProduto({ titulo, descricao, aoFechar }) {
   }
 
   return (
-    <div className="w-2/5 mr-10 my-6">
+    <div className="w-2/5 mr-10 my-6 motion-safe:animate-entrar">
       <form
         onSubmit={handleSubmit}
         noValidate
