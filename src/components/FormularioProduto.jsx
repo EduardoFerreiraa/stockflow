@@ -63,7 +63,7 @@ const formInicial = {
   precoDaVenda: "",
 };
 
-function FormularioProduto({ titulo, descricao, aoFechar }) {
+function FormularioProduto({ titulo, descricao, aoFechar, aoCadastrar }) {
   const styleLabel = "text-[#334155] text-[16px]";
   const styleInput =
     "w-full p-2.5 my-1 outline-none border border-[#CBD5E1] rounded-xl text-[#0F172A] transition-all duration-200 focus:border-[#2F5BE8]";
@@ -130,6 +130,7 @@ function FormularioProduto({ titulo, descricao, aoFechar }) {
       setForm(formInicial);
       setErros({});
       setSucesso("Produto cadastrado com sucesso!");
+      if (aoCadastrar) aoCadastrar();
       console.log("Status: ", resposta.status, dados);
     } catch {
       setErroServidor(
