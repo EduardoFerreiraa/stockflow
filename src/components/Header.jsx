@@ -8,7 +8,7 @@ function Header({ titulo, descricao, aoClicarNovo, busca, aoBuscar }) {
 
       <div className="flex gap-3">
         <input
-          className="w-80  border border-gray-300 py-2 px-5 rounded-lg outline-none transition-all duration-200 focus:border-gray-600"
+          className="w-80  border border-gray-300 py-2 px-5 rounded-lg outline-none transition-all duration-200 focus:border-gray-600 hover:bg-[#F1F5F9] hover:border-[#94A3B8]"
           type="search"
           placeholder="Buscar por nome ou SKU..."
           value={busca}
@@ -16,7 +16,7 @@ function Header({ titulo, descricao, aoClicarNovo, busca, aoBuscar }) {
         />
         <button
           onClick={aoClicarNovo}
-          className="cursor-pointer text-white font-semibold bg-blue-600 py-2 px-5 rounded-lg transition-all duration-300 hover:bg-blue-800 hover:-translate-y-1"
+          className="cursor-pointer text-white font-semibold bg-blue-600 py-2 px-5 rounded-lg transition-all duration-300 hover:bg-[#2B54D5]"
         >
           + Novo produto
         </button>
