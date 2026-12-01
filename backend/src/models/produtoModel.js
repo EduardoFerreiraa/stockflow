@@ -35,14 +35,18 @@ const criarProduto = async (dados) => {
   return resultado.rows[0];
 };
 
-const listarProdutos = async (usuario_id) => {
-  const query = `
-    SELECT * FROM produtos
-    WHERE usuario_id = $1
-    ORDER BY criado_em DESC
-  `;
+const listarProdutos = async (usuario_id, busca) => {
+  let query = "SELECT * FROM produtos WHERE usuario_id = $1";
+  let valores = [usuario_id];
 
-  const resultado = await pool.query(query, [usuario_id]);
+  if (busca) {
+    query += " AND (nome ILIKE $2 OR sku ILIKE $2)";
+    valores.push(`%${busca}%`);
+  }
+
+  query += " ORDER BY id DESC";
+
+  const resultado = await pool.query(query, valores);
   return resultado.rows;
 };
 

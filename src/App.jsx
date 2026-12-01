@@ -9,37 +9,61 @@ import FormularioProduto from "./components/FormularioProduto";
 
 function App() {
   const [produtos, setProdutos] = useState([]);
+  const [todosProdutos, setTodosProdutos] = useState([]);
+
+  const [busca, setBusca] = useState("");
+  const [atualizar, setAtualizar] = useState(0);
+
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
   useEffect(() => {
-    async function carregarProdutos() {
+    const timer = setTimeout(async () => {
+      try {
+        let url = "http://localhost:3000/produtos";
+        if (busca) url += `?busca=${busca}`;
+
+        const resposta = await fetch(url);
+        const dados = await resposta.json();
+        setProdutos(dados);
+      } catch (erro) {
+        console.error("Erro na busca: ", erro);
+      }
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [busca, atualizar]);
+
+  useEffect(() => {
+    const carregarTotais = async () => {
       try {
         const resposta = await fetch("http://localhost:3000/produtos");
         const dados = await resposta.json();
-        setProdutos(dados);
-      } catch {
-        console.log();
+        setTodosProdutos(dados);
+      } catch (erro) {
+        console.error("Erro ao carregar totais: ", erro);
       }
-    }
+    };
 
-    carregarProdutos();
-  }, []);
+    carregarTotais();
+  }, [atualizar]);
 
-  const totalProdutos = produtos.length;
-  const valorEmEstoque = produtos.reduce(
+  const atualizarTela = () => {
+    setAtualizar((prev) => prev + 1);
+  };
+
+  const totalProdutos = todosProdutos.length;
+  const valorEmEstoque = todosProdutos.reduce(
     (total, produto) =>
       total + Number(produto.preco_custo) * produto.quantidade,
     0,
   );
-  const estoqueBaixo = produtos.filter(
+  const estoqueBaixo = todosProdutos.filter(
     (produto) =>
       produto.quantidade > 0 && produto.quantidade < produto.estoque_minimo,
   ).length;
-  const esgotados = produtos.filter(
+  const esgotados = todosProdutos.filter(
     (produto) => produto.quantidade === 0,
   ).length;
-
-  console.log({ totalProdutos, valorEmEstoque, estoqueBaixo, esgotados });
 
   return (
     <div className="flex h-screen bg-[#F4F6F9] overflow-hidden">
@@ -49,6 +73,7 @@ function App() {
           titulo="Produtos"
           descricao="Gerencie o catálogo e acompanhe os níveis de estoque."
           aoClicarNovo={() => setMostrarFormulario(true)}
+          aoBuscar={(e) => setBusca(e.target.value)}
         />
         <main className="flex-1 overflow-y-auto min-h-0">
           <Produtos
@@ -66,6 +91,7 @@ function App() {
                 titulo="Cadastrar produto"
                 descricao="Preencha os dados para adicionar ao estoque."
                 aoFechar={() => setMostrarFormulario(false)}
+                aoCadastrar={atualizarTela}
               />
             )}
           </div>

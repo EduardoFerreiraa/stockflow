@@ -49,9 +49,13 @@ const criar = async (req, res) => {
 
 const listar = async (req, res) => {
   try {
-    const produtos = await produtoModel.listarProdutos(1);
+    const { busca } = req.query;
+    const usuario_id = 1;
+
+    const produtos = await produtoModel.listarProdutos(usuario_id, busca);
     return res.json(produtos);
   } catch (erro) {
+    console.error(erro);
     return res.status(500).json({
       erro: "Erro ao listar produto.",
     });
