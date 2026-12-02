@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Login() {
   const inputs =
     "bg-[#FFFFFF] text-[#475569] border border-[#9AA9C3] p-3 rounded-xl outline-none transition-all duration-200 focus:border-gray-600 hover:bg-[#F1F5F9] hover:border-[#94A3B8]";
@@ -7,7 +9,7 @@ function Login() {
       <div className="flex relative w-1/2 h-full bg-[#0E1A2F]">
         <img
           className="w-full h-full object-contain"
-          src="../src/assets/painel-cadastro.png"
+          src="../src/assets/painel-login.png"
           alt="Caixas de estoque"
         />
       </div>
@@ -24,10 +26,15 @@ function Login() {
         <div className="absolute top-8 right-8 w-full px-5">
           <p className="text-right text-[#475569]">
             Já tem uma conta?{" "}
-            <span className="text-[#2F5BE8] font-bold">Entrar</span>
+            <Link
+              to="/cadastro"
+              className="text-[#2F5BE8] font-bold hover:underline"
+            >
+              Criar conta
+            </Link>
           </p>
         </div>
-        <div>
+        <div className="w-115">
           <h1 className="font-black text-4xl text-[#0F172A]">
             Bem-vindo de volta
           </h1>
@@ -56,7 +63,7 @@ function Login() {
               placeholder="Crie uma senha"
             />
 
-            <div className="flex items-center gap-10 mt-4">
+            <div className="flex justify-between items-center gap-10 mt-4">
               <div className="flex items-center gap-2">
                 <input type="checkbox" />
                 <p className="text-[16px]">Manter conectado</p>
