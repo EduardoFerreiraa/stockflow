@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Cadastro() {
   const inputs =
     "bg-[#FFFFFF] text-[#475569] border border-[#9AA9C3] p-3 rounded-xl outline-none transition-all duration-200 focus:border-gray-600 hover:bg-[#F1F5F9] hover:border-[#94A3B8]";
@@ -24,7 +26,12 @@ function Cadastro() {
         <div className="absolute top-8 right-8 w-full px-5">
           <p className="text-right text-[#475569]">
             Já tem uma conta?{" "}
-            <span className="text-[#2F5BE8] font-bold">Entrar</span>
+            <Link
+              to="/login"
+              className="text-[#2F5BE8] font-bold hover:underline"
+            >
+              Entrar
+            </Link>
           </p>
         </div>
         <div>
