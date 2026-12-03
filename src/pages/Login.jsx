@@ -25,7 +25,7 @@ function Login() {
       <div className="flex flex-col justify-center items-center relative w-1/2 h-screen px-10">
         <div className="absolute top-8 right-8 w-full px-5">
           <p className="text-right text-[#475569]">
-            Já tem uma conta?{" "}
+            Não tem uma conta?{" "}
             <Link
               to="/cadastro"
               className="text-[#2F5BE8] font-bold hover:underline"
