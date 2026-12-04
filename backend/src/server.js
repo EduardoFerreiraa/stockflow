@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
 const produtoRoutes = require("./routes/produtoRoutes");
+const authRoutes = require("./routes/produtoRoutes");
 
 const app = express();
 app.use(cors());
@@ -26,6 +27,7 @@ app.get("/teste-db", async (req, res) => {
 });
 
 app.use("/produtos", produtoRoutes);
+app.use("/auth", authRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
