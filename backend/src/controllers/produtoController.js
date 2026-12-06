@@ -50,7 +50,7 @@ const criar = async (req, res) => {
 const listar = async (req, res) => {
   try {
     const { busca } = req.query;
-    const usuario_id = 1;
+    const usuario_id = req.usuario.id;
 
     const produtos = await produtoModel.listarProdutos(usuario_id, busca);
     return res.json(produtos);
