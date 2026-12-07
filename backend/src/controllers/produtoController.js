@@ -20,7 +20,7 @@ const criar = async (req, res) => {
 
   try {
     const novoObjeto = {
-      usuario_id: 1,
+      usuario_id: req.usuario.id,
       nome: nome.trim(),
       sku: sku.trim(),
       categoria: categoria,

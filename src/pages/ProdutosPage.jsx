@@ -7,6 +7,24 @@ import AlertaEstoque from "../components/AlertaEstoque";
 import TabelaProdutos from "../components/TabelaProdutos";
 import FormularioProduto from "../components/FormularioProduto";
 
+async function buscarProdutos(busca = "") {
+  const token = localStorage.getItem("token");
+
+  let url = "http://localhost:3000/produtos";
+  if (busca) url += `?busca=${encodeURIComponent(busca)}`;
+
+  const resposta = await fetch(url, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const dados = await resposta.json();
+
+  if (!resposta.ok) {
+    throw new Error(dados.erro || "Erro ao buscar produtos");
+  }
+
+  return dados;
+}
+
 function ProdutosPage() {
   const [produtos, setProdutos] = useState([]);
   const [todosProdutos, setTodosProdutos] = useState([]);
@@ -19,14 +37,10 @@ function ProdutosPage() {
   useEffect(() => {
     const timer = setTimeout(async () => {
       try {
-        let url = "http://localhost:3000/produtos";
-        if (busca) url += `?busca=${busca}`;
-
-        const resposta = await fetch(url);
-        const dados = await resposta.json();
+        const dados = await buscarProdutos(busca);
         setProdutos(dados);
       } catch (erro) {
-        console.error("Erro na busca: ", erro);
+        console.error("Erro na busca: ", erro.message);
       }
     }, 300);
 
@@ -36,11 +50,10 @@ function ProdutosPage() {
   useEffect(() => {
     const carregarTotais = async () => {
       try {
-        const resposta = await fetch("http://localhost:3000/produtos");
-        const dados = await resposta.json();
+        const dados = await buscarProdutos();
         setTodosProdutos(dados);
       } catch (erro) {
-        console.error("Erro ao carregar totais: ", erro);
+        console.error("Erro ao carregar totais: ", erro.message);
       }
     };
 
