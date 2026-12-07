@@ -110,6 +110,7 @@ function FormularioProduto({ titulo, descricao, aoFechar, aoCadastrar }) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
         body: JSON.stringify(form),
       });
@@ -131,7 +132,6 @@ function FormularioProduto({ titulo, descricao, aoFechar, aoCadastrar }) {
       setErros({});
       setSucesso("Produto cadastrado com sucesso!");
       if (aoCadastrar) aoCadastrar();
-      console.log("Status: ", resposta.status, dados);
     } catch {
       setErroServidor(
         "Não foi possível conectar ao servidor. Tente novamente ",
@@ -165,7 +165,7 @@ function FormularioProduto({ titulo, descricao, aoFechar, aoCadastrar }) {
           <button
             type="button"
             onClick={aoFechar}
-            arial-label="Fechar formulário"
+            aria-label="Fechar formulário"
             className="cursor-pointer p-1 text-[#64748B] hover:text-[#0F172A]"
           >
             <svg
@@ -246,7 +246,9 @@ function FormularioProduto({ titulo, descricao, aoFechar, aoCadastrar }) {
           </div>
 
           <div className="flex flex-col w-full gap-1">
-            <label htmlFor="fornecedor">Fornecedor</label>
+            <label className={styleLabel} htmlFor="fornecedor">
+              Fornecedor
+            </label>
             <select
               name="fornecedor"
               className={`${styleInput} ${erros.fornecedor ? "border-red-600" : ""}`}

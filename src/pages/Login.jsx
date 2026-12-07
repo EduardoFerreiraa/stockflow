@@ -1,8 +1,95 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+
+const formInicial = {
+  email: "",
+  senha: "",
+};
+
+function validar(valores) {
+  const erros = {};
+
+  if (!valores.email.trim()) {
+    erros.email = "Informe o seu email.";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email.trim())) {
+    erros.email = "Informe um e-mail válido.";
+  }
+
+  if (!valores.senha) {
+    erros.senha = "Informe a senha.";
+  }
+
+  return erros;
+}
 
 function Login() {
+  const navigate = useNavigate();
+  const [form, setForm] = useState(formInicial);
+  const [erros, setErros] = useState({});
+  const [enviando, setEnviando] = useState(false);
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+
+    setForm((atual) => ({
+      ...atual,
+      [name]: value,
+    }));
+
+    if (erros[name] || erros.geral) {
+      setErros({
+        ...erros,
+        [name]: "",
+        geral: "",
+      });
+    }
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    const novosErros = validar(form);
+    setErros(novosErros);
+
+    if (Object.keys(novosErros).length > 0) {
+      setErros(novosErros);
+      return;
+    }
+    setEnviando(true);
+
+    try {
+      const resposta = await fetch("http://localhost:3000/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: form.email,
+          senha: form.senha,
+        }),
+      });
+
+      const dados = await resposta.json();
+      if (!resposta.ok) {
+        setErros({
+          geral: dados.erro,
+        });
+        return;
+      }
+
+      localStorage.setItem("token", dados.token);
+      navigate("/produtos");
+    } catch {
+      setErros({
+        geral: "Não foi possível conectar ao servidor. Tente novamente",
+      });
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   const inputs =
-    "bg-[#FFFFFF] text-[#475569] border border-[#9AA9C3] p-3 rounded-xl outline-none transition-all duration-200 focus:border-gray-600 hover:bg-[#F1F5F9] hover:border-[#94A3B8]";
+    "bg-[#FFFFFF] text-[#475569] border border-[#9AA9C3] p-3 rounded-xl outline-none transition-all duration-200 hover:bg-[#F1F5F9]";
 
   return (
     <div className="flex items-center h-screen">
@@ -42,26 +129,42 @@ function Login() {
             Entre na sua conta para gerenciar o estoque.
           </p>
 
-          <form className="flex flex-col w-full mt-6 gap-1">
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="flex flex-col w-full mt-6 gap-1"
+          >
             <label className="text-[#334155] font-bold mt-5" htmlFor="email">
               Email
             </label>
             <input
-              className={inputs}
-              type="email"
+              className={`${inputs} ${erros.email || erros.geral ? "border-red-700" : ""}`}
+              name="email"
               id="email"
+              value={form.email}
+              type="email"
+              onChange={handleChange}
               placeholder="voce@empresa.com"
             />
+            {erros.email && (
+              <p className="text-sm text-red-700">{erros.email}</p>
+            )}
 
             <label className="text-[#334155] font-bold mt-5" htmlFor="senha">
               Senha
             </label>
             <input
-              className={inputs}
+              className={`${inputs} ${erros.email || erros.geral ? "border-red-700" : ""}`}
+              name="senha"
+              value={form.senha}
               type="password"
+              onChange={handleChange}
               id="senha"
               placeholder="Crie uma senha"
             />
+            {erros.senha && (
+              <p className="text-sm text-red-700">{erros.senha}</p>
+            )}
 
             <div className="flex justify-between items-center gap-10 mt-4">
               <div className="flex items-center gap-2">
@@ -74,11 +177,15 @@ function Login() {
               </div>
             </div>
 
+            {erros.geral && (
+              <p className="text-sm text-red-700">{erros.geral}</p>
+            )}
             <button
-              className="cursor-pointer bg-[#2F5BE8] text-white p-4 mt-5 rounded-xl transition-all duration-200 font-black hover:bg-[#2447b8]"
               type="submit"
+              disabled={enviando}
+              className="cursor-pointer bg-[#2F5BE8] text-white p-4 mt-5 rounded-xl transition-all duration-200 font-black hover:bg-[#2447b8]"
             >
-              Entrar ➔
+              {enviando ? "Entrando..." : "Entrar ➔"}
             </button>
           </form>
         </div>
