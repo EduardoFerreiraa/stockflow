@@ -95,7 +95,7 @@ function ProdutosPage() {
             estoqueBaixo={estoqueBaixo}
             esgotados={esgotados}
           />
-          <AlertaEstoque />
+          <AlertaEstoque estoqueBaixo={estoqueBaixo} esgotados={esgotados} />
 
           <div className="flex items-stretch">
             <TabelaProdutos produtos={produtos} />

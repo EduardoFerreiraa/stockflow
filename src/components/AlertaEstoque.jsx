@@ -1,4 +1,14 @@
-function AlertaEstoque({ quantidadeProdutos, estoquebaixo, esgotados }) {
+function AlertaEstoque({ estoqueBaixo, esgotados }) {
+  const precisamReposicao = estoqueBaixo + esgotados;
+  if (precisamReposicao === 0) return null;
+
+  function pluralizar(quantidade, singular, plural) {
+    return quantidade === 1 ? singular : plural;
+  }
+
+  const titulo = `${precisamReposicao} ${pluralizar(precisamReposicao, "produto precisa", "produtos precisam")} de reposição`;
+  const detalhe = `${estoqueBaixo} ${pluralizar(estoqueBaixo, "está", "estão")} abaixo do estoque mínimo e ${esgotados} ${pluralizar(esgotados, "esgotou", "esgotaram")}. Reponha antes que as vendas sejam afetadas.`;
+
   return (
     <div className="w-full px-10 m-auto mt-6">
       <div className="flex px-10 py-6 justify-between items-center border border-[#FCD34D] bg-[#FFFBEB] rounded-2xl">
@@ -16,9 +26,9 @@ function AlertaEstoque({ quantidadeProdutos, estoquebaixo, esgotados }) {
               transform="translate(9 9)"
               fill="none"
               stroke="#92400E"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
               <path d="M12 3l10 18H2z" />
               <path d="M12 10v4" />
@@ -27,13 +37,8 @@ function AlertaEstoque({ quantidadeProdutos, estoquebaixo, esgotados }) {
           </svg>
 
           <div className="flex flex-col">
-            <p className="text-[#78350F] font-black">
-              {quantidadeProdutos} produtos precisam de reposição
-            </p>
-            <p className="text-[#92400E] text-[15px]">
-              {estoquebaixo} estão abaixo do estoque mínimo e {esgotados}{" "}
-              esgotaram. Reponha antes que as vendas sejam afetadas.
-            </p>
+            <p className="text-[#78350F] font-black">{titulo}</p>
+            <p className="text-[#92400E] text-[15px]">{detalhe}</p>
           </div>
         </div>
 
